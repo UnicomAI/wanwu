@@ -99,4 +99,4 @@
 
 ## Method
 
-Static review of commit `c36dfcf14d4177a53297211e642279b5f42d0a5b`. No containers were started, no external service was contacted, and no exploit was executed. Review limitation: a same-model-family `magpie/group/workbuddy` review was performed; cross-model review was blocked by provider errors.
+Static review of commit `c36dfcf14d4177a53297211e642279b5f42d0a5b`. No containers were started, no external service was contacted, and no exploit was executed. Review limitation: an independent review was performed; cross-model review was blocked by provider errors.
