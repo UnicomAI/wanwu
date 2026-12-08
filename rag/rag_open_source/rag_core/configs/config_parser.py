@@ -1,3 +1,4 @@
+import ast
 import configparser
 
 
@@ -36,10 +37,19 @@ class Config:
             raise ValueError(f"Option '{option}' in section '{section}' is not a valid boolean value.")
 
     def getlist(self, section, option):
-        """获取布尔值配置项"""
-        # 将配置文件中的字符串转换为布尔值
+        """获取列表配置项（使用字面量安全解析，不执行任意表达式）"""
         value = self.config.get(section, option)
-        return eval(value)
+        try:
+            parsed = ast.literal_eval(value)
+        except (ValueError, SyntaxError) as e:
+            raise ValueError(
+                f"Option '{option}' in section '{section}' is not a valid literal list: {e}"
+            ) from e
+        if not isinstance(parsed, list):
+            raise ValueError(
+                f"Option '{option}' in section '{section}' is not a list."
+            )
+        return parsed
 
 
 # 使用示例
